@@ -1,0 +1,37 @@
+# MLflow tracking output (generated, large, machine-specific)
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets and local config
+.env
+*.env
+secrets.toml
+
+# Streamlit local state
+.streamlit/secrets.toml
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# NOTE: models/*.pkl and data/data.csv are intentionally NOT ignored,
+# because app.py needs them. If the .pkl files get large (>50 MB),
+# models/*.pkl

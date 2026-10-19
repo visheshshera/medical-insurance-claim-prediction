@@ -1,0 +1,20 @@
+# Core data stack
+numpy
+pandas
+matplotlib
+seaborn
+ 
+# Modelling
+scikit-learn   
+xgboost
+joblib
+ 
+mlflow
+skops             
+ 
+# Notebook
+jupyter
+ipykernel
+ 
+# App (uncomment the one app.py uses)
+streamlit
