@@ -97,11 +97,9 @@ The `models/` directory contains the serialized preprocessing pipeline and tuned
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/health-insurance-claim-prediction.git
+git clone https://github.com/visheshshera/health-insurance-claim-prediction
 cd health-insurance-claim-prediction
 ```
-
-Replace `YOUR_USERNAME` with your GitHub username.
 
 ### 2. Create a virtual environment
 
