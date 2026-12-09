@@ -86,8 +86,7 @@ health-insurance-claim-prediction/
 ├── README.md
 │
 └── models/
-    ├── preprocessor.pkl
-    └── best_tuned_model.pkl
+    └── best_model.pkl
 ```
 
 The `models/` directory contains the serialized preprocessing pipeline and tuned model required by the Streamlit application.
