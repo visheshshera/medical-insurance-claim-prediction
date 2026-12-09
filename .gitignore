@@ -23,14 +23,6 @@ env/
 *.env
 secrets.toml
 
-# Streamlit local state
-.streamlit/secrets.toml
-
-# OS / editor files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
 
 # NOTE: models/*.pkl and data/data.csv are intentionally NOT ignored,
 # because app.py needs them. If the .pkl files get large (>50 MB),

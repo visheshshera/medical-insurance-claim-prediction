@@ -5,29 +5,27 @@ from pathlib import Path
 
 st.set_page_config(page_title="Insurance Claim Predictor", layout="centered")
 
-
 BASE = Path(__file__).parent
 
 
 @st.cache_resource
-def load_artifacts():
-    return (
-        joblib.load(BASE / "models" / "preprocessor.pkl"),
-        joblib.load(BASE / "models" / "best_tuned_model.pkl"),
-    )
+def load_model():
+    return joblib.load(BASE / "models" / "best_model.pkl")
 
 
 try:
-    preprocessor, model = load_artifacts()
+    model = load_model()
 except FileNotFoundError:
     st.error(
-        "Model files not found in the models/ folder. Run the notebook first to generate them."
+        "Model file not found in the models/ folder. Run the notebook first to generate it."
     )
     st.stop()
 
 
 @st.cache_resource
 def get_category_options():
+    fitted_pipeline = model.regressor_
+    preprocessor = fitted_pipeline.named_steps["preprocessor"]
     encoder = preprocessor.named_transformers_["cat_transformer"].named_steps["encode"]
 
     columns = ["gender", "diabetic", "smoker", "region"]
@@ -35,7 +33,7 @@ def get_category_options():
     if len(columns) != len(encoder.categories_):
         raise ValueError("Column count does not match encoder categories.")
 
-    return dict(zip(columns, encoder.categories_))
+    return {col: list(cats) for col, cats in zip(columns, encoder.categories_)}
 
 
 categories = get_category_options()
@@ -71,10 +69,9 @@ with st.form("input_form"):
     submitted = st.form_submit_button("Predict Claim Amount")
 
 
-def predict(input_data: pd.DataFrame):
-    input_data_scaled = preprocessor.transform(input_data)
-    prediction = model.predict(input_data_scaled)
-    return prediction[0]
+def predict(input_data: pd.DataFrame) -> float:
+    # The saved pipeline does preprocessing, prediction and the inverse log transform
+    return float(model.predict(input_data)[0])
 
 
 if submitted:
