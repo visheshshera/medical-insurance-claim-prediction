@@ -1,20 +1,12 @@
-# Core data stack
 numpy
 pandas
 matplotlib
 seaborn
- 
-# Modelling
 scikit-learn   
 xgboost
 joblib
- 
 mlflow
-skops             
- 
-# Notebook
+skops              
 jupyter
 ipykernel
- 
-# App (uncomment the one app.py uses)
 streamlit
