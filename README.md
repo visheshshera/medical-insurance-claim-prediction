@@ -1,4 +1,4 @@
-# Health Insurance Claim Prediction
+# Medical Insurance Claim Prediction
 
 A Machine Learning regression project that predicts medical insurance claim amounts based on an individual's demographic and health-related attributes. The project includes exploratory data analysis, data preprocessing, model comparison, hyperparameter tuning, experiment tracking with MLflow, and an interactive Streamlit web application.
 
@@ -32,17 +32,17 @@ A Random Forest Regressor was selected as the best-performing base model among t
 
 ## Dataset Features
 
-| Feature | Description |
-|---|---|
-| `age` | Age of the individual |
-| `gender` | Gender |
-| `bmi` | Body Mass Index |
-| `bloodpressure` | Blood pressure |
-| `diabetic` | Diabetic status |
-| `children` | Number of children |
-| `smoker` | Smoking status |
-| `region` | Residential region |
-| `claim` | Target variable: insurance claim amount |
+| Feature         | Description                             |
+| --------------- | --------------------------------------- |
+| `age`           | Age of the individual                   |
+| `gender`        | Gender                                  |
+| `bmi`           | Body Mass Index                         |
+| `bloodpressure` | Blood pressure                          |
+| `diabetic`      | Diabetic status                         |
+| `children`      | Number of children                      |
+| `smoker`        | Smoking status                          |
+| `region`        | Residential region                      |
+| `claim`         | Target variable: insurance claim amount |
 
 The `Id` column is removed during data cleaning. Missing values in the features are handled by the preprocessing pipeline.
 
@@ -63,21 +63,21 @@ The `Id` column is removed during data cleaning. Missing values in the features 
 
 The following results were obtained during experimentation:
 
-| Metric | Result |
-|---|---:|
-| Best cross-validation R² | 0.7947 |
-| Test R² | 0.8403 |
-| Test RMSE | 5,121.64 |
-| Test MAE | 3,501.72 |
+| Metric                   |   Result |
+| ------------------------ | -------: |
+| Best cross-validation R² |   0.7947 |
+| Test R²                  |   0.8403 |
+| Test RMSE                | 5,121.64 |
+| Test MAE                 | 3,501.72 |
 
 The tuned Random Forest model achieved a test R² of approximately 0.84. The cross-validation score of approximately 0.79 provides a more conservative indication of expected performance on unseen data.
 
-*Note: These are results from the current notebook run. Performance may vary with changes to the dataset, preprocessing, or training configuration.*
+_Note: These are results from the current notebook run. Performance may vary with changes to the dataset, preprocessing, or training configuration._
 
 ## Project Structure
 
 ```text
-health-insurance-claim-prediction/
+medical-insurance-claim-prediction/
 │
 ├── app.py
 ├── notebook.ipynb
@@ -86,8 +86,7 @@ health-insurance-claim-prediction/
 ├── README.md
 │
 └── models/
-    ├── preprocessor.pkl
-    └── best_tuned_model.pkl
+    └── best_model.pkl
 ```
 
 The `models/` directory contains the serialized preprocessing pipeline and tuned model required by the Streamlit application.
@@ -97,8 +96,8 @@ The `models/` directory contains the serialized preprocessing pipeline and tuned
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/visheshshera/health-insurance-claim-prediction
-cd health-insurance-claim-prediction
+git clone https://github.com/visheshshera/medical-insurance-claim-prediction
+cd medical-insurance-claim-prediction
 ```
 
 ### 2. Create a virtual environment
