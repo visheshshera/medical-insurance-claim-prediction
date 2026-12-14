@@ -1,20 +1,12 @@
-# Core data stack
 numpy
 pandas
 matplotlib
 seaborn
- 
-# Modelling
-scikit-learn   
+scikit-learn=1.9.1
 xgboost
-joblib
- 
+joblib=1.6.0
 mlflow
-skops             
- 
-# Notebook
+skops              
 jupyter
 ipykernel
- 
-# App (uncomment the one app.py uses)
 streamlit
